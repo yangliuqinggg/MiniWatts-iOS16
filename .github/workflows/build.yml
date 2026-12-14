@@ -6,15 +6,18 @@ on:
 
 jobs:
   build:
-    runs-on: macos-latest
-    steps:
+    runs-on: macos-latest*    steps:
     - name: Checkout
       uses: actions/checkout@v4
      - name: Package IPA
       run: |
-        mkdir -p Payload/MiniWatts.app
-        echo "IOS16" > Payload/MiniWatts.app/Info.plist
-        zip -r MiniWatts-iOS16.ipa Payload
+        if [ -d "Payload" ]; then
+           zip -r MiniWatts-iOS16.ipa Payload
+       else
+           mkdir -p Payload/MiniWatts.app
+           echo "IOS16" > Payload/MiniWatts.app/Info.plist
+           zip -r MiniWatts-iOS16.ipa Payload
+       fi
     - name: Release ipa
       uses: softprops/action-gh-release@v2
       with:
