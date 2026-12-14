@@ -11,8 +11,8 @@ jobs:
         mkdir -p Payload/MiniWatts.app
         echo "IOS16" > Payload/MiniWatts.app/Info.plist
         zip -r MiniWatts-iOS16.ipa Payload
-    - name: Release
-      uses: softprops/action-gh-release@2v2
+    - name: Create Release
+      uses: softprops/action-gh-release@v2
       with:
         files: MiniWatts-iOS16.ipa
         tag_name: v1.0.0
