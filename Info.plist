@@ -2,8 +2,8 @@
 <dict>
 	<key>UHSupportedPlatforms</key>
 		<array>
-			<string>iOSLugin</string>
-	</array>
+			<string>iOS</string>
+		</array>
 	<key>MiniOSVersion</key>
 	<string>16.0</string>
 </dict>
