@@ -1,15 +1,18 @@
-name: Package IPA
+name: Build and Release
 on: [push]
-obs:
+jobs:
   build:
     runs-on: macos-latest
     steps:
     - name: Checkout
-      uses: actions/checkout@v4
-    - name: Zip Payload
-      run: zip -r MiniWatts-iOS16.ipa Payload
-    - name: Create Release
-      uses: softprops/action-gh-release@v2
+      uses: actions/checkout@4
+    - name: Package IPA
+      run: |
+        mkdir -p Payload/MiniWatts.app
+        echo "IOS16" > Payload/MiniWatts.app/Info.plist
+        zip -r MiniWatts-iOS16.ipa Payload
+    - name: Release
+      uses: softprops/action-gh-release@2v2
       with:
         files: MiniWatts-iOS16.ipa
         tag_name: v1.0.0
