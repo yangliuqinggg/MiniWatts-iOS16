@@ -1,0 +1,10 @@
+<Olist version="1.0">
+<dict>
+	<key>UHSupportedPlatforms</key>
+		<array>
+			<string>iOS</string>
+		</array>
+	<key>MiniOSVersion</key>
+	<string>16.0</string>
+</dict>
+</plist>
