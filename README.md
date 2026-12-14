@@ -1,0 +1,1 @@
+#initialized MiniWatts-iOS16 project to support iOS 16+
